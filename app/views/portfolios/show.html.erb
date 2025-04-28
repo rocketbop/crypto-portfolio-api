@@ -1,8 +1,13 @@
+<h1>Portfolio for <%= current_user.email %></h1>
+
+<h2>Total Portfolio Value</h2>
+<p><%= number_to_currency @portfolio.total_value %></p>
 <table class="table">
   <thead>
     <tr>
       <th>Name</th>
       <th>Market Price</th>
+      <th>Market Value</th>
       <th>Profit/Loss</th>
       <th>Purchase Price</th>
     </tr>
@@ -12,6 +17,7 @@
       <tr>
         <td><%= asset.name %></td>
         <td><%= number_to_currency Prices.for(asset.name) %></td>
+        <td><%= number_to_currency asset.market_value %></td>
         <td><%= number_with_delimiter CalculateProfit.call(purchase_price_cents: asset.purchase_price_cents, market_price: Prices.for(asset.name)) %>%</td>
         <td><%= number_to_currency asset.purchase_price_cents / 100 %></td>
       </tr>

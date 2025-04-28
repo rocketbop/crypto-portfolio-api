@@ -3,5 +3,6 @@ class PortfoliosController < ApplicationController
 
   def show
     @assets = current_user.assets
+    @portfolio = Portfolio.new(assets: @assets)
   end
 end
