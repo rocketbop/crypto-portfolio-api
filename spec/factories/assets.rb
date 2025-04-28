@@ -4,5 +4,6 @@ FactoryBot.define do
     purchase_price_cents { 200 }
 
     association :asset_type
+    association :user
   end
 end

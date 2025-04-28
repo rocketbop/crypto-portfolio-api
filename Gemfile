@@ -2,6 +2,7 @@ source "https://rubygems.org"
 
 gem "bootsnap", require: false
 gem "devise"
+gem "faker"
 gem "importmap-rails"
 gem "jbuilder"
 gem "puma", ">= 5.0"

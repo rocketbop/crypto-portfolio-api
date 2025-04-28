@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_04_28_124550) do
+ActiveRecord::Schema[7.2].define(version: 2025_04_28_131114) do
   create_table "asset_types", force: :cascade do |t|
     t.string "name"
     t.string "symbol"
@@ -24,7 +24,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_28_124550) do
     t.integer "asset_type_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
     t.index ["asset_type_id"], name: "index_assets_on_asset_type_id"
+    t.index ["user_id"], name: "index_assets_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -40,4 +42,5 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_28_124550) do
   end
 
   add_foreign_key "assets", "asset_types"
+  add_foreign_key "assets", "users"
 end
