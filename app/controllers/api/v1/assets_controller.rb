@@ -3,12 +3,12 @@ class Api::V1::AssetsController < Api::ApiController
   before_action :set_asset
 
   def show
-    render json: @asset
+    render "update"
   end
 
   def update
     if @asset.update(asset_params)
-      render json: @asset
+      render "update"
     else
       render json: { errors: @asset.errors.full_messages }, status: :unprocessable_entity
     end
