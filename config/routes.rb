@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   # root "posts#index"
   namespace :api do
     namespace :v1 do
+      post "sessions", to: "sessions#create"
       resources :assets, only: [ :index, :show, :update, :destroy ]
     end
   end
