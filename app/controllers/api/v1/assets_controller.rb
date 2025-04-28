@@ -1,4 +1,4 @@
-class Api::V1::AssetsController < ApplicationController
+class Api::V1::AssetsController < Api::ApiController
   before_action :authenticate_request
   before_action :set_asset
 
