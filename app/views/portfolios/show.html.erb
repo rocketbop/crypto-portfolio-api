@@ -1,0 +1,20 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Market Price</th>
+      <th>Profit/Loss</th>
+      <th>Purchase Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @assets.each do |asset| %>
+      <tr>
+        <td><%= asset.name %></td>
+        <td><%= number_to_currency Prices.for(asset.name) %></td>
+        <td><%= number_with_delimiter CalculateProfit.call(purchase_price_cents: asset.purchase_price_cents, market_price: Prices.for(asset.name)) %>%</td>
+        <td><%= number_to_currency asset.purchase_price_cents / 100 %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
