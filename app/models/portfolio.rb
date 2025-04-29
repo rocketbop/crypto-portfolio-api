@@ -1,14 +1,17 @@
 class Portfolio
-  def initialize(assets:)
-    @assets = assets
+  def initialize(user:)
+    user = user
+    @assets = user.assets
   end
 
   def total_quantity
     assets.sum(&:quantity)
   end
 
-  def total_value
-    assets.sum(&:market_value)
+  def total_value_cents
+    assets.sum do |asset|
+      asset.quantity * Prices.for(asset.name).to_f * 100
+    end
   end
 
   private
