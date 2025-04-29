@@ -11,6 +11,7 @@ gem "rails", "~> 7.2.1"
 gem "rest-client"
 gem "sprockets-rails"
 gem "sqlite3", ">= 1.4"
+gem "sidekiq-cron"
 gem "stimulus-rails"
 gem "turbo-rails"
 gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
