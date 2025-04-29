@@ -1,7 +1,6 @@
 class Portfolio
-  def initialize(user:)
-    user = user
-    @assets = user.assets
+  def initialize(assets:)
+    @assets = assets
   end
 
   def total_quantity
