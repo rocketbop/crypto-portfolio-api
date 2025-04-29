@@ -18,7 +18,7 @@
         <td><%= asset.name %></td>
         <td><%= number_to_currency Prices.for(asset.name) %></td>
         <td><%= number_to_currency asset.market_value %></td>
-        <td><%= number_with_delimiter CalculateProfit.call(purchase_price_cents: asset.purchase_price_cents, market_price: Prices.for(asset.name)) %>%</td>
+        <td><%= number_with_delimiter CalculateProfit.call(purchase_price_cents: asset.purchase_price_cents, market_value: Prices.for(asset.name)) %>%</td>
         <td><%= number_to_currency asset.purchase_price_cents / 100 %></td>
       </tr>
     <% end %>

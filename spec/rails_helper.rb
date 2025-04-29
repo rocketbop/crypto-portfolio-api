@@ -39,6 +39,12 @@ RSpec.configure do |config|
   config.include FactoryBot::Syntax::Methods
   config.include AuthenticationHelper, type: :request
 
+  config.before(:each) do
+    allow(RestClient).to receive(:get).with(Prices::GECKO_URL).and_return(
+      double(body: '{"bitcoin":{"usd":"123.45"},"ethereum":{"usd":"234.56"}}')
+    )
+  end
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')

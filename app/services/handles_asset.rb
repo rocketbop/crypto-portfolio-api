@@ -16,7 +16,8 @@ class HandlesAsset
 
       new_total_value = Portfolio.new(user: asset.user).total_value_cents
       new_total_quantity = Portfolio.new(user: asset.user).total_quantity
-      transaction.update!(new_total_value:, new_total_quantity:)
+      profit_loss = CalculateProfit.call(purchase_price_cents:, market_value: asset.market_value)
+      transaction.update!(new_total_value:, new_total_quantity:, profit_loss:)
     end
   end
 end

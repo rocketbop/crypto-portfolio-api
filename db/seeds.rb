@@ -11,5 +11,5 @@ end
 
 asset_types.each do |asset_type|
   asset = Asset.create!(user:, asset_type:)
-  HandlesAsset.buy(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
+  HandlesAsset.update(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
 end
