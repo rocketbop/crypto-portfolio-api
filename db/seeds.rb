@@ -11,8 +11,8 @@ end
 
 asset_types.each do |asset_type|
   asset = Asset.create!(user:, asset_type:)
-  HandlesAsset.update(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
-  HandlesAsset.update(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
-  HandlesAsset.update(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
-  HandlesAsset.update(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
+  CreateTransaction.call(asset, 1.5, 10_00, "buy")
+  CreateTransaction.call(asset, 1.0, 100_00, "buy")
+  CreateTransaction.call(asset, 0.1, 200_00, "buy")
+  CreateTransaction.call(asset, 0.5, 50_00, "buy")
 end
