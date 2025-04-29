@@ -1,0 +1,5 @@
+<h1>Portfolio for <%= current_user.email %></h1>
+
+<h2>Total Portfolio Value</h2>
+<p><%= number_to_currency @portfolio.total_value_cents %></p>
+<%= render partial: "portfolios/asset", collection: @assets %>

@@ -1,24 +1,22 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+In order to get up and running:
 
-Things you may want to cover:
+- run `bundle`
+- run `bundle exec rails db:reset`
+- run `bundle exec rails s`
 
-* Ruby version
+You can run the test suite with `bundle exec rspec`
 
-* System dependencies
+The DB should be seeded with the seeds automatically, and you can login with the default user as found in `seeds.rb`
 
-* Configuration
+The default view will be the portfolio view, which fetches the live prices from Gecko, unless they have been cached recently, and shows a basic view for the portfolio including each asset's profit or loss, hopefully profit.
 
-* Database creation
+When updating via the API, a call must be made to the api session endpoint to get a token, and this must be included as the bearer tokens when making requests to the assets API endpoint.
 
-* Database initialization
+## Example getting a token and making a request to the Assets API
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```
+    post '/api/v1/sessions', params: { email: user.email, password: user.password } # returns the token
+    patch 'api/v1/assets/<asset_id>', params: { asset: { quantity: 99 } }, headers:  { 'Authorization' => <The bearer token> }
+```
