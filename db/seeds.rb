@@ -10,5 +10,6 @@ asset_types = [ { name: "Bitcoin", symbol: "BTC" }, { name: "Ethereum", symbol: 
 end
 
 asset_types.each do |asset_type|
-  Asset.create!(user:, asset_type:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
+  asset = Asset.create!(user:, asset_type:)
+  HandlesAsset.buy(asset:, quantity: rand(1.5..5.5), purchase_price_cents: rand(100..500))
 end

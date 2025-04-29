@@ -3,6 +3,10 @@ class Portfolio
     @assets = assets
   end
 
+  def total_quantity
+    assets.sum(&:quantity)
+  end
+
   def total_value
     assets.sum(&:market_value)
   end

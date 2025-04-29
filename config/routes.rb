@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       post "sessions", to: "sessions#create"
-      resources :assets, only: [ :index, :show, :update, :destroy ]
+      resources :assets, only: [ :show, :create, :update, :destroy ]
     end
   end
 end
