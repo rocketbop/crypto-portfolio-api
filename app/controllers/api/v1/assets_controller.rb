@@ -7,7 +7,7 @@ class Api::V1::AssetsController < Api::ApiController
   end
 
   def update
-    if @asset.update(asset_params)
+    if HandlesAsset.update(asset: @asset, params: asset_params)
       render "update"
     else
       render json: { errors: @asset.errors.full_messages }, status: :unprocessable_entity
