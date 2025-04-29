@@ -6,6 +6,7 @@
       <th>Market Value</th>
       <th>Profit/Loss</th>
       <th>Purchase Price</th>
+      <th>Quantity Purchased</th>
       <th>Market Price</th>
     </tr>
   </thead>
@@ -17,6 +18,7 @@
         <td><%= number_to_currency(transaction.new_asset_value) %></td>
         <td><%= number_with_delimiter(transaction.profit_loss) %>%</td>
         <td><%= number_to_currency(transaction.purchase_price_cents / 100.0) %></td>
+        <td><%= transaction.quantity %></td>
         <td><%= number_to_currency(transaction.market_price / 100.0) %></td>
       </tr>
     <% end %>

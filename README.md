@@ -30,3 +30,5 @@ It also said you can create or update, but I think this systtem would actually b
 So i used the asset as a hlder for a coin/account. And did not allow it to keep data in it's table about quantity.
 
 The transactions act as the timeline of changes of quantity, value, and price paid over time.
+
+Another issue I found hard to reconcile - the requirment seem to suggest this is for the user to log their purchse price and the quantity, as if they know these values. But this might not match the real market values from the API. If they bought one bitcoin for 50 dollars, well this will mess up the values when we really calculate the market value from the API. I suppose the compromise maybe is to take just the coin quantity as the input, and then work it out from there.

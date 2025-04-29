@@ -6,15 +6,17 @@ class Asset < ApplicationRecord
 
   delegate :name, :symbol, to: :asset_type
 
-  def market_value
+  def total_purchase_price_cents
+    transactions.sum(&:purchase_price_cents)
+  end
+
+  def total_market_value
     ((quantity * market_price) / 100.0).round(2)
   end
 
   def quantity
     transactions.sum(&:quantity)
   end
-
-  private
 
   def market_price
     (Prices.for(name).to_f * 100)

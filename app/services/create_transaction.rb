@@ -6,6 +6,7 @@ class CreateTransaction
       previous_total_value = portfolio.total_value_cents
       previous_total_quantity = portfolio.total_quantity
 
+      purchase_price_cents = (asset.market_price * quantity).to_i
       transaction = asset.transactions.create!(
         user_id: asset.user_id,
         transaction_at: Time.current,
@@ -13,7 +14,7 @@ class CreateTransaction
         previous_total_quantity:,
         transaction_type: transaction_type,
         quantity: quantity,
-        purchase_price_cents: purchase_price_cents,
+        purchase_price_cents:,
         market_price: (Prices.for(asset.name).to_f * 100)
       )
 
@@ -22,9 +23,9 @@ class CreateTransaction
       portfolio = Portfolio.new(assets:)
       new_total_value = portfolio.total_value_cents
       new_total_quantity = portfolio.total_quantity
-      new_asset_value = asset.market_value
+      new_asset_value = asset.total_market_value
 
-      profit_loss = CalculateProfit.call(purchase_price_cents:, market_value: asset.market_value)
+      profit_loss = CalculateProfit.call(purchase_price_cents: asset.total_purchase_price_cents, market_value: asset.total_market_value)
 
       transaction.update!(new_total_value:, new_total_quantity:, profit_loss:, new_asset_value:)
     end
