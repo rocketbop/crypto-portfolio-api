@@ -38,6 +38,7 @@ end
 RSpec.configure do |config|
   config.include FactoryBot::Syntax::Methods
   config.include AuthenticationHelper, type: :request
+  config.include ActiveJob::TestHelper, type: :job
 
   config.before(:each) do
     allow(RestClient).to receive(:get).with(Prices::GECKO_URL).and_return(

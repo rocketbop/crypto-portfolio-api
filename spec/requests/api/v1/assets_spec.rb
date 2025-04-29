@@ -40,13 +40,9 @@ RSpec.describe "Api::V1::Assets", type: :request do
     end
 
     it "records the transaction" do
-      post_request
-
-      new_asset = Asset.find_by(asset_type: ethereum)
-      expect(new_asset.transactions.first).to have_attributes(
-        quantity: 1,
-        purchase_price_cents: 500_000
-      )
+      expect {
+        post_request
+      }.to have_enqueued_job(CreateTransactionJob)
     end
   end
 
@@ -55,7 +51,9 @@ RSpec.describe "Api::V1::Assets", type: :request do
       patch api_v1_asset_path(asset), params: { asset: { quantity: 99, purchase_price_cents: 300_000 } }, headers: headers
     end
     it "updates the asset" do
-      expect { update_request }.to change { asset.transactions.count }.by(1)
+      expect {
+        update_request
+      }.to have_enqueued_job(CreateTransactionJob)
 
       expect(response).to have_http_status(:ok)
     end
