@@ -4,7 +4,7 @@ class Asset < ApplicationRecord
 
   has_many :transactions, dependent: :destroy
 
-  delegate :name, to: :asset_type
+  delegate :name, :symbol, to: :asset_type
 
   def market_value
     ((quantity * market_price) / 100.0).round(2)

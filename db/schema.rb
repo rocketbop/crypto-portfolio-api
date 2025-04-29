@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_04_29_083036) do
+ActiveRecord::Schema[7.2].define(version: 2025_04_29_102224) do
   create_table "asset_types", force: :cascade do |t|
     t.string "name"
     t.string "symbol"
@@ -43,6 +43,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_29_083036) do
     t.datetime "updated_at", null: false
     t.decimal "previous_profit_loss", precision: 6, scale: 2
     t.decimal "profit_loss", precision: 6, scale: 2
+    t.decimal "market_price", precision: 6, scale: 2
   end
 
   create_table "users", force: :cascade do |t|

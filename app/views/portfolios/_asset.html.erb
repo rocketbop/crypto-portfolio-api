@@ -1,0 +1,24 @@
+<table class="table table-striped table-bordered table-hover align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Transaction Date</th>
+      <th>Market Value</th>
+      <th>Profit/Loss</th>
+      <th>Purchase Price</th>
+      <th>Market Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% asset.transactions.order(transaction_at: :desc).each do |transaction| %>
+      <tr>
+        <td><%= asset.name %></td>
+        <td><%= transaction.transaction_at.strftime("%b %d, %Y") %></td>
+        <td><%= number_to_currency(transaction.new_asset_value) %></td>
+        <td><%= number_with_delimiter(transaction.profit_loss) %>%</td>
+        <td><%= number_to_currency(transaction.purchase_price_cents / 100.0) %></td>
+        <td><%= number_to_currency(transaction.market_price / 100.0) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

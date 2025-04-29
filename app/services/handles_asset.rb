@@ -13,7 +13,8 @@ class HandlesAsset
         previous_total_quantity:,
         transaction_type: transaction_type,
         quantity: quantity,
-        purchase_price_cents: purchase_price_cents
+        purchase_price_cents: purchase_price_cents,
+        market_price: (Prices.for(asset.name).to_f * 100)
       )
 
       assets = assets.reject { |a| a.id == asset.id } + [ asset ]
